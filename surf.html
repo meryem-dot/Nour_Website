@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surf notes · Nour's sketchbook</title>
+  <meta name="claude:search" content="The surf stories page of a sketchbook-style website. Each story has a polaroid photo of a sunset surf session, the date, spot and wave size, and a short write-up. Lined notebook paper and handwritten titles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Nour's sketchbook</a>
+    <nav>
+      <a href="portfolio.html">portfolio</a>
+      <a href="surf.html" aria-current="page">surf notes</a>
+      <a href="recipes.html">recipes</a>
+      <a href="crew.html">the crew</a>
+    </nav>
+  </header>
+
+  <main class="wrap section page">
+    <p class="back"><a class="hand" href="index.html">← back home</a></p>
+    <h1>Surf notes</h1>
+    <svg class="squiggle" viewBox="0 0 320 22" aria-hidden="true">
+      <path d="M4 14 C60 4 120 20 180 10 S290 6 316 12" />
+    </svg>
+    <p class="lead">Little stories from my sessions: the spots, the waves, the wipeouts and the best rides.</p>
+    <!-- SURF STORIES: copy one <article> per story. Newest at the top. -->
+    <div class="stories">
+      <article class="story-row">
+        <figure class="polaroid tilt-a">
+          <img src="images/golden-board-1.jpg" alt="Nour on a blue board at sunset">
+        </figure>
+        <div>
+          <span class="cat">[Date] · [Spot] · [Wave size]</span>
+          <h2>[Story title]</h2>
+          <p>[What happened in this session: the waves, who was there, how it felt.]</p>
+          <p>[One thing Nour learned or wants to remember.]</p>
+        </div>
+      </article>
+      <article class="story-row">
+        <figure class="polaroid tilt-b">
+          <img src="images/beach-board-clouds.jpg" alt="Nour holding her board on the beach under clouds">
+        </figure>
+        <div>
+          <span class="cat">[Date] · [Spot] · [Wave size]</span>
+          <h2>[Story title]</h2>
+          <p>[What happened in this session: the waves, who was there, how it felt.]</p>
+          <p>[One thing Nour learned or wants to remember.]</p>
+        </div>
+      </article>
+      <article class="story-row">
+        <figure class="polaroid tilt-c">
+          <img src="images/sunset-board-flare.jpg" alt="Nour smiling on her board at sunset">
+        </figure>
+        <div>
+          <span class="cat">[Date] · [Spot] · [Wave size]</span>
+          <h2>[Story title]</h2>
+          <p>[What happened in this session: the waves, who was there, how it felt.]</p>
+          <p>[One thing Nour learned or wants to remember.]</p>
+        </div>
+      </article>
+      <article class="story-row">
+        <figure class="polaroid tilt-a">
+          <img src="images/golden-board-2.jpg" alt="Nour sitting on her board in golden light">
+        </figure>
+        <div>
+          <span class="cat">[Date] · [Spot] · [Wave size]</span>
+          <h2>[Story title]</h2>
+          <p>[What happened in this session: the waves, who was there, how it felt.]</p>
+          <p>[One thing Nour learned or wants to remember.]</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="wrap footer-row">
+      <h2>Leave me a note ✎</h2>
+      <div class="links">
+        <a href="mailto:[EMAIL]">[EMAIL]</a>
+        <a href="https://instagram.com/">Instagram</a>
+      </div>
+    </div>
+    <p class="wrap copy">© 2026 Nour</p>
+  </footer>
+</body>
+</html>

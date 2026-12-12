@@ -47,28 +47,35 @@ h3 { font-size: 30px; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .site-header nav a { font-family: var(--hand); font-size: 26px; text-decoration: none; }
 
-/* ===== Hero ===== */
-.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 32px; padding-bottom: 80px; }
-.hero-text { flex: 1 1 380px; }
-.hero h1 { font-size: clamp(64px, 9vw, 96px); line-height: 0.95; }
-.squiggle { width: 320px; max-width: 100%; height: 22px; margin: 6px 0 20px; }
-.squiggle path { fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: round; }
-.hero-photos { flex: 1 1 420px; position: relative; height: 620px; }
+/* ===== Hero: full-width photo ===== */
+.hero { position: relative; height: min(80vh, 700px); min-height: 520px; overflow: hidden; background: #0f2a3d; }
+/* object-position keeps Nour and the sun in view: change 62% to move the photo up or down */
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 25, 40, 0.7), rgba(10, 25, 40, 0) 55%); }
+.hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: 56px; color: #fff; }
+.hero h1 { font-size: clamp(64px, 10vw, 120px); line-height: 0.95; }
+.hero .lead { max-width: 520px; }
+.squiggle { width: 320px; max-width: 100%; height: 22px; margin: 6px 0 0; }
+.squiggle path { fill: none; stroke: #ffb27a; stroke-width: 5; stroke-linecap: round; }
+.peach { color: #ffd2ae; font-size: 28px; }
+/* intro paragraph under the photo */
+.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 64px; }
+.intro-text { flex: 1 1 320px; max-width: 900px; font-family: var(--hand); font-size: 25px; line-height: 1.55; }
+.intro-text p { margin: 0 0 18px; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+  font-family: var(--hand); font-size: 26px; color: var(--blue); text-decoration: none;
+  border: 2px solid var(--blue); border-radius: 14px 18px 12px 20px;
+}
+.btn:hover { background: var(--blue); color: #fff; }
 
 /* ===== Polaroids ===== */
 .polaroid {
   margin: 0; background: #fff; padding: 14px 14px 0;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
-.polaroid img { width: 100%; height: 420px; object-fit: cover; }
+.polaroid img { width: 100%; height: auto; }
 .polaroid figcaption { font-family: var(--hand); font-size: 26px; text-align: center; padding: 8px 0 12px; }
-.hero-photos .big { position: absolute; left: 4%; top: 20px; width: 58%; }
-.hero-photos .small { position: absolute; right: 2%; top: 150px; width: 46%; }
-.hero-photos .small img { height: 340px; }
-.tape {
-  position: absolute; left: 40%; top: 6px; z-index: 2;
-  width: 110px; height: 32px; background: var(--tape); transform: rotate(-6deg);
-}
 .tilt-left { transform: rotate(-4deg); }
 .tilt-right { transform: rotate(5deg); }
 .tilt-a { transform: rotate(-1.5deg); }
@@ -76,12 +83,13 @@ h3 { font-size: 30px; }
 .tilt-c { transform: rotate(-0.5deg); }
 
 /* ===== Cards (work + surf notes) ===== */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 36px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 36px; align-items: start; }
 .card {
   background: #fff; border: 2px solid var(--ink);
   border-radius: 14px 18px 12px 20px; padding: 14px;
 }
-.card img, .placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.card img { width: 100%; height: auto; border-radius: 8px; }
+.placeholder { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; }
 .placeholder {
   display: grid; place-items: center; background: var(--lines);
   color: var(--grey); font-family: var(--hand); font-size: 24px;
@@ -94,12 +102,20 @@ h3 { font-size: 30px; }
 .surf { background: var(--blue); color: #fff; }
 .note { background: #fff; color: var(--ink); padding: 14px 14px 22px; transition: transform 0.2s; }
 .note:hover { transform: rotate(0deg) scale(1.02); }
-.note img { width: 100%; height: 340px; object-fit: cover; }
+.note img { width: 100%; height: auto; }
+
+/* ===== The crew gallery (full photos, no cropping) ===== */
+/* Photos in a row share one height: each grows by its width÷height (--r) */
+.cards.even-row, .even-row { display: flex; gap: 28px; align-items: flex-start; }
+.even-row > * { flex: var(--r) 1 0; min-width: 0; margin: 0; }
+.even-row .polaroid { padding: 12px 12px 0; }
+@media (max-width: 700px) { .even-row, .cards.even-row { flex-direction: column; } .even-row > * { width: 100%; flex: none; } }
+.gallery { columns: 3 260px; column-gap: 36px; }
+.gallery .polaroid { break-inside: avoid; margin: 0 0 36px; display: inline-block; width: 100%; }
 
 /* ===== About ===== */
 .about { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
 .about .polaroid { flex: 0 1 380px; }
-.about .polaroid img { height: 440px; }
 .about > div { flex: 1 1 380px; }
 .about h2 { margin-bottom: 16px; }
 
@@ -111,15 +127,72 @@ h3 { font-size: 30px; }
 
 /* ===== Phones ===== */
 @media (max-width: 700px) {
-  .hero-photos { height: 480px; }
-  .polaroid img { height: 300px; }
-  .hero-photos .small img { height: 230px; }
-  .hero-photos .small { top: 190px; }
-  .about .polaroid img { height: 360px; }
+  .hero-text { padding-bottom: 32px; }
+  .gallery { columns: 1; }
   .section { padding-top: 56px; padding-bottom: 56px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .note { transition: none; }
+}
+
+/* ===== Portfolio page ===== */
+.portfolio h1 { font-size: clamp(56px, 8vw, 88px); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 40px; }
+.filters button {
+  font-family: var(--hand); font-size: 24px; min-height: 44px; padding: 0 18px;
+  background: #fff; color: var(--ink); border: 2px solid var(--ink);
+  border-radius: 14px 18px 12px 20px; cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.card[hidden] { display: none; }
+.cat { display: block; margin-top: 12px; color: var(--blue); font-size: 14px; }
+.cat + h3 { margin-top: 4px; }
+.more { margin: 32px 0 0; text-align: right; }
+.more a { text-decoration: none; }
+.site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.portfolio .squiggle path { stroke: var(--blue); }
+.shadow { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+
+/* ===== Inner pages (surf, recipes, crew) ===== */
+.page h1 { font-size: clamp(56px, 8vw, 88px); }
+.page .squiggle path { stroke: var(--blue); }
+.page .lead { max-width: 640px; margin: 12px 0 48px; }
+.back { margin: 0 0 12px; }
+.back a { text-decoration: none; font-size: 26px; }
+.light-link { color: #fff; }
+.surf .more a { color: #fff; }
+
+.recipes { display: grid; gap: 48px; }
+.recipe { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 28px; align-items: start; }
+.recipe h2 { font-size: 44px; margin: 4px 0 8px; }
+.recipe-body > p { margin: 0 0 16px; color: var(--grey); }
+.recipe-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+.recipe-cols h3 { font-size: 28px; margin-bottom: 6px; }
+.recipe-cols ul, .recipe-cols ol { margin: 0; padding-left: 22px; }
+
+.stories { display: grid; gap: 64px; }
+.story-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 40px; align-items: center; }
+.story-row h2 { margin: 4px 0 12px; }
+.story-row p { margin: 0 0 12px; font-size: 18px; }
+.crew-page-row { margin-bottom: 40px; }
+
+@media (max-width: 700px) {
+  .recipe, .story-row { grid-template-columns: 1fr; }
+}
+
+/* ===== Messy crew pile ===== */
+.scatter { display: flex; justify-content: center; align-items: flex-start; padding: 10px 0 30px; }
+.scatter .polaroid { flex: none; position: relative; margin: 0; padding: 12px 12px 0; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.scatter .polaroid:nth-child(4n+1) { width: 42%; margin-top: 30px; transform: rotate(-3deg); z-index: 1; }
+.scatter .polaroid:nth-child(4n+2) { width: 19%; margin: 80px 0 0 -28px; transform: rotate(5deg); z-index: 2; }
+.scatter .polaroid:nth-child(4n+3) { width: 18%; margin-left: -18px; transform: rotate(-6deg); z-index: 3; }
+.scatter .polaroid:nth-child(4n+4) { width: 23%; margin: 110px 0 0 -22px; transform: rotate(3.5deg); z-index: 2; }
+.scatter .polaroid:hover { z-index: 5; }
+@media (max-width: 700px) {
+  .scatter { flex-wrap: wrap; gap: 20px; }
+  .scatter .polaroid:nth-child(n) { width: 46%; margin: 0; }
+  .scatter .polaroid:nth-child(4n+1) { width: 100%; }
 }

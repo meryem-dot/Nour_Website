@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio · Nour's sketchbook</title>
+  <meta name="claude:search" content="The portfolio page of a designer's sketchbook-style website. Visitors browse design projects in a grid and filter them by category such as branding, editorial, illustration and digital. Lined notebook paper, handwritten titles and hand-drawn card borders with a blue marker accent.">
+  <meta name="description" content="Nour's design portfolio: branding, editorial, illustration and digital work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER (same as home) ============ -->
+  <header class="site-header">
+    <a class="logo" href="index.html">Nour's sketchbook</a>
+    <nav>
+      <a href="portfolio.html" aria-current="page">portfolio</a>
+      <a href="surf.html">surf notes</a>
+      <a href="recipes.html">recipes</a>
+      <a href="crew.html">the crew</a>
+    </nav>
+  </header>
+
+  <main class="wrap section portfolio">
+    <h1>My portfolio</h1>
+    <svg class="squiggle" viewBox="0 0 320 22" aria-hidden="true">
+      <path d="M4 14 C60 4 120 20 180 10 S290 6 316 12" />
+    </svg>
+    <p class="lead">[A short intro: what kind of design Nour does and who she's worked with.]</p>
+
+    <!-- Filter buttons: the data-filter word must match a project's data-cat -->
+    <div class="filters" id="filters">
+      <button type="button" data-filter="all" aria-pressed="true">all</button>
+      <button type="button" data-filter="branding" aria-pressed="false">branding</button>
+      <button type="button" data-filter="editorial" aria-pressed="false">editorial</button>
+      <button type="button" data-filter="illustration" aria-pressed="false">illustration</button>
+      <button type="button" data-filter="digital" aria-pressed="false">digital</button>
+    </div>
+
+    <!-- PROJECTS
+         To add a project: copy one <article> block, set data-cat to its category,
+         put the image in images/ and swap the placeholder div for:
+         <img src="images/my-project.jpg" alt="Short description"> -->
+    <div class="cards" id="projects">
+      <article class="card tilt-a" data-cat="branding">
+        <div class="placeholder">Project image</div>
+        <span class="cat">branding · [YEAR]</span>
+        <h3>[PROJECT NAME]</h3>
+        <p>[Client, the brief, and what Nour made.]</p>
+      </article>
+
+      <article class="card tilt-b" data-cat="editorial">
+        <div class="placeholder yellow">Project image</div>
+        <span class="cat">editorial · [YEAR]</span>
+        <h3>[PROJECT NAME]</h3>
+        <p>[Client, the brief, and what Nour made.]</p>
+      </article>
+
+      <article class="card tilt-c" data-cat="illustration">
+        <div class="placeholder">Project image</div>
+        <span class="cat">illustration · [YEAR]</span>
+        <h3>[PROJECT NAME]</h3>
+        <p>[Client, the brief, and what Nour made.]</p>
+      </article>
+
+      <article class="card tilt-b" data-cat="digital">
+        <div class="placeholder yellow">Project image</div>
+        <span class="cat">digital · [YEAR]</span>
+        <h3>[PROJECT NAME]</h3>
+        <p>[Client, the brief, and what Nour made.]</p>
+      </article>
+
+      <article class="card tilt-a" data-cat="branding">
+        <div class="placeholder">Project image</div>
+        <span class="cat">branding · [YEAR]</span>
+        <h3>[PROJECT NAME]</h3>
+        <p>[Client, the brief, and what Nour made.]</p>
+      </article>
+
+      <article class="card tilt-c" data-cat="editorial">
+        <div class="placeholder yellow">Project image</div>
+        <span class="cat">editorial · [YEAR]</span>
+        <h3>[PROJECT NAME]</h3>
+        <p>[Client, the brief, and what Nour made.]</p>
+      </article>
+    </div>
+    <p class="hand blue empty" id="empty" hidden>nothing here yet, check back soon!</p>
+  </main>
+
+  <!-- ============ CONTACT (same as home) ============ -->
+  <footer id="contact" class="site-footer">
+    <div class="wrap footer-row">
+      <h2>Leave me a note ✎</h2>
+      <div class="links">
+        <a href="mailto:[EMAIL]">[EMAIL]</a>
+        <a href="https://instagram.com/">Instagram</a>
+        <a href="https://www.behance.net/">Behance</a>
+      </div>
+    </div>
+    <p class="wrap copy">© 2026 Nour</p>
+  </footer>
+
+  <script>
+    // Show only the projects whose data-cat matches the button you click
+    const buttons = document.querySelectorAll('#filters button');
+    const projects = document.querySelectorAll('#projects .card');
+    const empty = document.getElementById('empty');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const pick = btn.dataset.filter;
+        let shown = 0;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+        projects.forEach(function (card) {
+          const match = pick === 'all' || card.dataset.cat === pick;
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        empty.hidden = shown > 0;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipes · Nour's sketchbook</title>
+  <meta name="claude:search" content="The recipes page of a teenager's sketchbook-style website. Each recipe has a photo, a short story, an ingredients list and numbered steps. Lined notebook paper, handwritten titles and hand-drawn card borders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Nour's sketchbook</a>
+    <nav>
+      <a href="portfolio.html">portfolio</a>
+      <a href="surf.html">surf notes</a>
+      <a href="recipes.html" aria-current="page">recipes</a>
+      <a href="crew.html">the crew</a>
+    </nav>
+  </header>
+
+  <main class="wrap section page">
+    <p class="back"><a class="hand" href="index.html">← back home</a></p>
+    <h1>Recipes</h1>
+    <svg class="squiggle" viewBox="0 0 320 22" aria-hidden="true">
+      <path d="M4 14 C60 4 120 20 180 10 S290 6 316 12" />
+    </svg>
+    <p class="lead">Dishes I grew up with, twisted into something new, and a few I invented from scratch.</p>
+    <!-- RECIPES: copy one <article> per recipe.
+         To add the photo, swap the placeholder div for:
+         <img src="images/my-recipe.jpg" alt="Short description"> -->
+    <div class="recipes">
+      <article class="recipe card tilt-a">
+        <div class="placeholder">Recipe photo</div>
+        <div class="recipe-body">
+          <span class="cat">dessert · [TIME, e.g. 30 min] · [SERVES 4]</span>
+          <h2>Tiramisu</h2>
+          <p>[A line about this recipe: where it comes from, or how Nour twisted it.]</p>
+          <div class="recipe-cols">
+            <div>
+              <h3>Ingredients</h3>
+              <ul>
+                <li>[ingredient]</li>
+                <li>[ingredient]</li>
+                <li>[ingredient]</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Steps</h3>
+              <ol>
+                <li>[step]</li>
+                <li>[step]</li>
+                <li>[step]</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="recipe card tilt-b">
+        <div class="placeholder yellow">Recipe photo</div>
+        <div class="recipe-body">
+          <span class="cat">[breakfast / lunch / dessert] · [TIME, e.g. 30 min] · [SERVES 4]</span>
+          <h2>[RECIPE NAME]</h2>
+          <p>[A line about this recipe: where it comes from, or how Nour twisted it.]</p>
+          <div class="recipe-cols">
+            <div>
+              <h3>Ingredients</h3>
+              <ul>
+                <li>[ingredient]</li>
+                <li>[ingredient]</li>
+                <li>[ingredient]</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Steps</h3>
+              <ol>
+                <li>[step]</li>
+                <li>[step]</li>
+                <li>[step]</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="recipe card tilt-c">
+        <div class="placeholder">Recipe photo</div>
+        <div class="recipe-body">
+          <span class="cat">[breakfast / lunch / dessert] · [TIME, e.g. 30 min] · [SERVES 4]</span>
+          <h2>[RECIPE NAME]</h2>
+          <p>[A line about this recipe: where it comes from, or how Nour twisted it.]</p>
+          <div class="recipe-cols">
+            <div>
+              <h3>Ingredients</h3>
+              <ul>
+                <li>[ingredient]</li>
+                <li>[ingredient]</li>
+                <li>[ingredient]</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Steps</h3>
+              <ol>
+                <li>[step]</li>
+                <li>[step]</li>
+                <li>[step]</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="wrap footer-row">
+      <h2>Leave me a note ✎</h2>
+      <div class="links">
+        <a href="mailto:[EMAIL]">[EMAIL]</a>
+        <a href="https://instagram.com/">Instagram</a>
+      </div>
+    </div>
+    <p class="wrap copy">© 2026 Nour</p>
+  </footer>
+</body>
+</html>

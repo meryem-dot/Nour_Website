@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nour's sketchbook</title>
+  <meta name="claude:search" content="A personal portfolio and surf blog in a hand-drawn sketchbook style. It opens on a full-width sunset photo of a surfer on her board. Visitors see drawings, surf notes, recipes, crew photos with sunset photos, an about section and contact links. Lined notebook paper, handwritten titles, taped polaroid photos and a bright blue marker accent.">
   <meta name="description" content="Nour: graphic designer and surfer. Portfolio, surf notes and contact.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,44 +15,42 @@
 
   <!-- ============ HEADER ============ -->
   <header class="site-header">
-    <a class="logo" href="#top">Nour's sketchbook</a>
+    <a class="logo" href="index.html">Nour's sketchbook</a>
     <nav>
-      <a href="#work">work</a>
-      <a href="#surf">surf notes</a>
-      <a href="#about">about me</a>
-      <a href="#contact">write to me</a>
+      <a href="portfolio.html">portfolio</a>
+      <a href="surf.html">surf notes</a>
+      <a href="recipes.html">recipes</a>
+      <a href="crew.html">the crew</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- ============ HERO ============ -->
-    <section id="top" class="hero wrap">
-      <div class="hero-text">
+    <!-- ============ HERO: big sunset photo ============ -->
+    <section id="top" class="hero">
+      <img class="hero-img" src="images/sunset-silhouette.jpg" alt="Nour sitting on her board, looking at the sunset in Casablanca">
+      <div class="hero-text wrap">
+        <p class="hand peach">Art Drawing · Surf · Skateboard · Cooking · Casablanca</p>
         <h1>Hi! I'm Nour.</h1>
         <svg class="squiggle" viewBox="0 0 320 22" aria-hidden="true">
           <path d="M4 14 C60 4 120 20 180 10 S290 6 316 12" />
         </svg>
-        <p class="lead">I draw, design and surf. This is my notebook: projects I'm proud of, doodles from the beach and stories from the water.</p>
-        <p class="hand blue">→ flip through below</p>
       </div>
+    </section>
 
-      <div class="hero-photos">
-        <span class="tape"></span>
-        <figure class="polaroid tilt-left big">
-          <img src="images/sunset-board-flare.jpg" alt="Nour on her board facing the sunset">
-          <figcaption>golden hour, [SPOT]</figcaption>
-        </figure>
-        <figure class="polaroid tilt-right small">
-          <img src="images/crew-in-water.jpg" alt="Nour and friends on their boards in the water">
-          <figcaption>the crew ♡</figcaption>
-        </figure>
+    <!-- ============ INTRO (below the photo) ============ -->
+    <section class="intro wrap">
+      <div class="intro-text">
+        <p>Hi, I'm Nour! I was born and raised in Morocco, and this website is where I share everything I love doing outside of school.</p>
+        <p>In the kitchen, I like to experiment. I start from recipes I grew up with and twist them into something new. My sketchbook goes everywhere with me: I draw xxxxx. And whenever the waves are good, I'm out on my board. Surfing is where I feel calm, free and connected to the water. And when I want to spice things up, I am on my skateboard.</p>
+        <p>Here you'll find my recipes, my sketches and stories from my surf sessions. Thanks for stopping by!</p>
       </div>
+      <a class="btn" href="portfolio.html">see my work →</a>
     </section>
 
     <!-- ============ WORK ============ -->
     <section id="work" class="wrap section">
-      <h2>Things I've made</h2>
+      <h2>Drawing</h2>
       <p class="sub">Branding, posters, layouts and little side projects.</p>
 
       <div class="cards">
@@ -60,13 +59,13 @@
           <div class="placeholder">Project image</div>
           <!-- When you have the image, replace the line above with:
                <img src="images/my-project.jpg" alt="Short description"> -->
-          <h3>[PROJECT NAME]</h3>
+          <h3>Tiramisu</h3>
           <p>[One line on the brief]</p>
         </article>
 
         <article class="card tilt-b">
           <div class="placeholder yellow">Project image</div>
-          <h3>[PROJECT NAME]</h3>
+          <h3>Sketch one</h3>
           <p>[One line on the brief]</p>
         </article>
 
@@ -76,6 +75,7 @@
           <p>[One line on the brief]</p>
         </article>
       </div>
+      <p class="more"><a class="hand" href="portfolio.html">see all drawings →</a></p>
     </section>
 
     <!-- ============ SURF NOTES ============ -->
@@ -98,12 +98,64 @@
           </article>
 
           <article class="note tilt-c">
-            <img src="images/sunset-crew-wide.jpg" alt="The surf crew on the beach at sunset">
+            <img class="shadow" src="images/sunset-board-flare.jpg" alt="Nour smiling on her board at sunset">
             <h3>[Story title]</h3>
             <p>[Date] · [Spot] · [Wave size]</p>
           </article>
         </div>
+        <p class="more"><a class="hand light-link" href="surf.html">read all surf notes →</a></p>
       </div>
+    </section>
+
+    <!-- ============ THE CREW ============ -->
+    <section id="crew" class="wrap section">
+      <h2>The crew</h2>
+      <p class="sub">The people I paddle out with, from dawn sessions to night swims.</p>
+      <!-- Photos keep their full shape here. Add one by copying a <figure> block. -->
+      <!-- scatter: messy pile of polaroids. Each photo's size and tilt is set in style.css (.scatter > :nth-child) -->
+      <div class="scatter">
+        <figure class="polaroid tilt-c">
+          <img src="images/sunset-crew-wide.jpg" alt="The surf crew on the beach at sunset">
+          <figcaption>sunset crew</figcaption>
+        </figure>
+        <figure class="polaroid tilt-b">
+          <img src="images/crew-in-water.jpg" alt="Nour and friends on their boards in the water">
+          <figcaption>the crew ♡</figcaption>
+        </figure>
+        <figure class="polaroid tilt-a">
+          <img src="images/night-session-crew.jpg" alt="The crew in the water after dark">
+          <figcaption>night session</figcaption>
+        </figure>
+        <figure class="polaroid tilt-b">
+          <img src="images/crew-beach-boards.jpg" alt="Friends posing with their boards on the beach">
+          <figcaption>boards out</figcaption>
+        </figure>
+      </div>
+      <p class="more"><a class="hand" href="crew.html">see all crew photos →</a></p>
+    </section>
+
+    <!-- ============ RECIPES ============ -->
+    <section id="recipes" class="wrap section">
+      <h2>Recipes</h2>
+      <p class="sub">Dishes I grew up with, twisted into something new.</p>
+      <div class="cards">
+        <article class="card tilt-a">
+          <div class="placeholder yellow">Recipe photo</div>
+          <h3>Tiramisu</h3>
+          <p>[dessert · time]</p>
+        </article>
+        <article class="card tilt-b">
+          <div class="placeholder">Recipe photo</div>
+          <h3>[RECIPE NAME]</h3>
+          <p>[type · time]</p>
+        </article>
+        <article class="card tilt-c">
+          <div class="placeholder yellow">Recipe photo</div>
+          <h3>[RECIPE NAME]</h3>
+          <p>[type · time]</p>
+        </article>
+      </div>
+      <p class="more"><a class="hand" href="recipes.html">see all recipes →</a></p>
     </section>
 
     <!-- ============ ABOUT ============ -->
