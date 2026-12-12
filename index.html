@@ -3,10 +3,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nour</title>
+  <title>Nour's sketchbook</title>
+  <meta name="description" content="Nour: graphic designer and surfer. Portfolio, surf notes and contact.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hi, I'm Nour</h1>
-  <p>Designer and surfer. Website coming soon.</p>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a class="logo" href="#top">Nour's sketchbook</a>
+    <nav>
+      <a href="#work">work</a>
+      <a href="#surf">surf notes</a>
+      <a href="#about">about me</a>
+      <a href="#contact">write to me</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero wrap">
+      <div class="hero-text">
+        <h1>Hi! I'm Nour.</h1>
+        <svg class="squiggle" viewBox="0 0 320 22" aria-hidden="true">
+          <path d="M4 14 C60 4 120 20 180 10 S290 6 316 12" />
+        </svg>
+        <p class="lead">I draw, design and surf. This is my notebook: projects I'm proud of, doodles from the beach and stories from the water.</p>
+        <p class="hand blue">→ flip through below</p>
+      </div>
+
+      <div class="hero-photos">
+        <span class="tape"></span>
+        <figure class="polaroid tilt-left big">
+          <img src="images/sunset-board-flare.jpg" alt="Nour on her board facing the sunset">
+          <figcaption>golden hour, [SPOT]</figcaption>
+        </figure>
+        <figure class="polaroid tilt-right small">
+          <img src="images/crew-in-water.jpg" alt="Nour and friends on their boards in the water">
+          <figcaption>the crew ♡</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section id="work" class="wrap section">
+      <h2>Things I've made</h2>
+      <p class="sub">Branding, posters, layouts and little side projects.</p>
+
+      <div class="cards">
+        <!-- Copy one <article> block for each project. Put the image in images/ -->
+        <article class="card tilt-a">
+          <div class="placeholder">Project image</div>
+          <!-- When you have the image, replace the line above with:
+               <img src="images/my-project.jpg" alt="Short description"> -->
+          <h3>[PROJECT NAME]</h3>
+          <p>[One line on the brief]</p>
+        </article>
+
+        <article class="card tilt-b">
+          <div class="placeholder yellow">Project image</div>
+          <h3>[PROJECT NAME]</h3>
+          <p>[One line on the brief]</p>
+        </article>
+
+        <article class="card tilt-c">
+          <div class="placeholder">Project image</div>
+          <h3>[PROJECT NAME]</h3>
+          <p>[One line on the brief]</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SURF NOTES ============ -->
+    <section id="surf" class="surf">
+      <div class="wrap section">
+        <h2>Surf notes</h2>
+        <p class="sub light">Little stories from sessions, each one with a photo and a doodle of the wave.</p>
+
+        <div class="cards">
+          <article class="note tilt-a">
+            <img src="images/golden-board-1.jpg" alt="Nour on a blue board at sunset">
+            <h3>[Story title]</h3>
+            <p>[Date] · [Spot] · [Wave size]</p>
+          </article>
+
+          <article class="note tilt-b">
+            <img src="images/beach-board-clouds.jpg" alt="Nour holding her board on the beach under clouds">
+            <h3>[Story title]</h3>
+            <p>[Date] · [Spot] · [Wave size]</p>
+          </article>
+
+          <article class="note tilt-c">
+            <img src="images/sunset-crew-wide.jpg" alt="The surf crew on the beach at sunset">
+            <h3>[Story title]</h3>
+            <p>[Date] · [Spot] · [Wave size]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="about wrap section">
+      <figure class="polaroid tilt-right">
+        <img src="images/sunset-hand-in-hair.jpg" alt="Nour at sunset with her hand in her hair">
+        <figcaption>that's me!</figcaption>
+      </figure>
+      <div>
+        <h2>A bit about me</h2>
+        <p class="lead">[Nour's bio: where she studied, what she loves designing, when she caught her first wave.]</p>
+        <p class="hand blue">currently: [what she's working on]</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ CONTACT ============ -->
+  <footer id="contact" class="site-footer">
+    <div class="wrap footer-row">
+      <h2>Leave me a note ✎</h2>
+      <div class="links">
+        <a href="mailto:[EMAIL]">[EMAIL]</a>
+        <a href="https://instagram.com/">Instagram</a>
+        <a href="https://www.behance.net/">Behance</a>
+      </div>
+    </div>
+    <p class="wrap copy">© 2026 Nour</p>
+  </footer>
+
 </body>
 </html>

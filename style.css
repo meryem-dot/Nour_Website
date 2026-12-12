@@ -1,0 +1,125 @@
+/* ===== Colours and fonts (change them here) ===== */
+:root {
+  --paper: #fdfcf8;
+  --lines: #e7eef9;
+  --ink: #2a2a2a;
+  --grey: #5c5c5c;
+  --blue: #1f4fd1;
+  --yellow: #fde9c4;
+  --tape: rgba(250, 214, 120, 0.75);
+  --hand: "Caveat", cursive;
+  --body: "Work Sans", system-ui, sans-serif;
+}
+
+/* ===== Basics ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  font: 17px/1.6 var(--body);
+  color: var(--ink);
+  background-color: var(--paper);
+  /* notebook lines */
+  background-image: linear-gradient(var(--lines) 1px, transparent 1px);
+  background-size: 100% 32px;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--blue); }
+a:hover { color: #16245a; }
+h1, h2, h3 { font-family: var(--hand); font-weight: 700; line-height: 1; margin: 0; }
+h2 { font-size: clamp(44px, 6vw, 64px); margin-bottom: 8px; }
+h3 { font-size: 30px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: 5vw; padding-right: 5vw; }
+.section { padding-top: 80px; padding-bottom: 80px; }
+.sub { margin: 0 0 40px; color: var(--grey); }
+.sub.light { color: #dbe5ff; }
+.lead { font-size: 19px; margin: 0 0 16px; }
+.hand { font-family: var(--hand); font-size: 30px; margin: 0; }
+.blue { color: var(--blue); }
+
+/* ===== Header ===== */
+.site-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 12px 24px; padding: 24px 5vw;
+}
+.logo { font-family: var(--hand); font-size: 40px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.site-header nav a { font-family: var(--hand); font-size: 26px; text-decoration: none; }
+
+/* ===== Hero ===== */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 32px; padding-bottom: 80px; }
+.hero-text { flex: 1 1 380px; }
+.hero h1 { font-size: clamp(64px, 9vw, 96px); line-height: 0.95; }
+.squiggle { width: 320px; max-width: 100%; height: 22px; margin: 6px 0 20px; }
+.squiggle path { fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: round; }
+.hero-photos { flex: 1 1 420px; position: relative; height: 620px; }
+
+/* ===== Polaroids ===== */
+.polaroid {
+  margin: 0; background: #fff; padding: 14px 14px 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+.polaroid img { width: 100%; height: 420px; object-fit: cover; }
+.polaroid figcaption { font-family: var(--hand); font-size: 26px; text-align: center; padding: 8px 0 12px; }
+.hero-photos .big { position: absolute; left: 4%; top: 20px; width: 58%; }
+.hero-photos .small { position: absolute; right: 2%; top: 150px; width: 46%; }
+.hero-photos .small img { height: 340px; }
+.tape {
+  position: absolute; left: 40%; top: 6px; z-index: 2;
+  width: 110px; height: 32px; background: var(--tape); transform: rotate(-6deg);
+}
+.tilt-left { transform: rotate(-4deg); }
+.tilt-right { transform: rotate(5deg); }
+.tilt-a { transform: rotate(-1.5deg); }
+.tilt-b { transform: rotate(1deg); }
+.tilt-c { transform: rotate(-0.5deg); }
+
+/* ===== Cards (work + surf notes) ===== */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 36px; }
+.card {
+  background: #fff; border: 2px solid var(--ink);
+  border-radius: 14px 18px 12px 20px; padding: 14px;
+}
+.card img, .placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.placeholder {
+  display: grid; place-items: center; background: var(--lines);
+  color: var(--grey); font-family: var(--hand); font-size: 24px;
+}
+.placeholder.yellow { background: var(--yellow); }
+.card h3, .note h3 { margin-top: 12px; }
+.card p, .note p { margin: 4px 0 0; color: var(--grey); font-size: 15px; }
+
+/* ===== Surf section ===== */
+.surf { background: var(--blue); color: #fff; }
+.note { background: #fff; color: var(--ink); padding: 14px 14px 22px; transition: transform 0.2s; }
+.note:hover { transform: rotate(0deg) scale(1.02); }
+.note img { width: 100%; height: 340px; object-fit: cover; }
+
+/* ===== About ===== */
+.about { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+.about .polaroid { flex: 0 1 380px; }
+.about .polaroid img { height: 440px; }
+.about > div { flex: 1 1 380px; }
+.about h2 { margin-bottom: 16px; }
+
+/* ===== Footer ===== */
+.site-footer { border-top: 2px dashed var(--ink); padding: 64px 0 32px; }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 19px; }
+.copy { color: var(--grey); font-size: 14px; margin-top: 40px; }
+
+/* ===== Phones ===== */
+@media (max-width: 700px) {
+  .hero-photos { height: 480px; }
+  .polaroid img { height: 300px; }
+  .hero-photos .small img { height: 230px; }
+  .hero-photos .small { top: 190px; }
+  .about .polaroid img { height: 360px; }
+  .section { padding-top: 56px; padding-bottom: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .note { transition: none; }
+}
